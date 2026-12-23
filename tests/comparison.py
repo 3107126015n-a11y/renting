@@ -29,7 +29,13 @@ def check(browser, width):
     assert "£1750/月" in page.inner_text("#map")
     page.locator(".card").filter(has_text="GF").first.click()
     page.locator("#sheet button").filter(has_text="♡ 收藏").click()
+    old_score = int(page.inner_text(".card.on .badge"))
+    page.click("#studentMark")
+    assert int(page.inner_text(".card.on .badge")) > old_score
     page.reload()
+    page.fill("#keyword", "学生公寓")
+    assert page.locator(".card").count() == 1
+    assert "GF" in page.inner_text(".card")
     page.click("header button.end")
     page.eval_on_selector_all("#box input", "(inputs) => inputs.forEach((el,i) => el.value = i===3 ? 60 : 0)")
     page.click("#box button:last-of-type")
@@ -37,11 +43,16 @@ def check(browser, width):
     page.click("#compare")
     assert page.locator("#comparison thead th").count() == 3
     assert page.inner_text("#comparison tbody tr:nth-child(6) td") == "55 分"
+    assert "是（手动标记）" in page.inner_text("#compareBody")
     assert "+£200" in page.inner_text("#compareBody")
     assert page.inner_text("#comparison .best") == "£1,750"
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
     assert page.evaluate("comparison.scrollWidth <= comparison.clientWidth")
     page.click("#comparison .close")
+    page.fill("#keyword", "学生公寓")
+    page.click(".card")
+    page.click("#studentMark")
+    assert page.locator(".card").count() == 0
     page.click("#reset")
     page.click("#saved")
     assert page.locator(".card").count() == 2

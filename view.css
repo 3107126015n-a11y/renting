@@ -51,3 +51,4 @@ header,nav{flex-shrink:0}
  #comparison th,#comparison td{padding:8px}
  #comparison td{min-width:128px}
 }
+.tag.student,#studentMark[aria-pressed=true]{background:#dff2e8;color:#125642;font-weight:600}

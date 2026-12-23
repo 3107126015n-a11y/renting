@@ -30,7 +30,7 @@ function results(){
  return data.filter(a=>{
  const area=region(a)
  a.from=dist(origin,[a.y,a.x])
- const words=[area,aliases[areas.indexOf(area)],a.s,a.n,a.b?'一居 一室一厅 一房 1bed':'studio 开间 单间',a.q?'内院 安静':'',a.f>50?'部分包费':'',a.f==100?'包账单':'',a.name.includes('Russell')?'罗素':'',a.name.includes('Cartwright')?'卡特赖特':'',a.name.includes('Paramount')?'派拉蒙':''].join(' ')
+ const words=[isStudentHome(a)?'学生公寓 student accommodation PBSA':'',area,aliases[areas.indexOf(area)],a.s,a.n,a.b?'一居 一室一厅 一房 1bed':'studio 开间 单间',a.q?'内院 安静':'',a.f>50?'部分包费':'',a.f==100?'包账单':'',a.name.includes('Russell')?'罗素':'',a.name.includes('Cartwright')?'卡特赖特':'',a.name.includes('Paramount')?'派拉蒙':''].join(' ')
  a.relevance=matchText(term,a.name,words)
  return a.relevance>=0&&(!$('area').value||$('area').value==area)&&cost(a)>=low&&cost(a)<=high&&(!$('rangeM').value||a.from<=+$('rangeM').value)&&($('kind').value==2||a.b==$('kind').value)&&(!$('quiet').classList.contains('on')||a.q)&&(!$('saved').classList.contains('on')||fav.includes(a.id))
  })

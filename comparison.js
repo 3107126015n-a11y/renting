@@ -18,6 +18,7 @@ function compareSaved(){
   ['每月差价',a=>a.p===lowest?'最低':'+£'+(a.p-lowest)],
   ['距 IOE',a=>a.d+' m',a=>a.d===nearest],
   ['偏好评分',a=>a.score+' 分',a=>a.score===highest],
+  ['学生公寓',a=>isStudentHome(a)?'是（手动标记）':'待核实'],
   ['户型',a=>a.b?'一室一厅':'Studio'],
   ['片区',region],
   ['主窗',a=>a.q?'朝内院':'待核实'],
