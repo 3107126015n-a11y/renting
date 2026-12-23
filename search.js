@@ -21,7 +21,8 @@ function matchText(q,title,extra){
  }
  return rank
 }
-function cost(a){return $('period').value=='week'?Math.round(a.p*12/52):a.p}
+function weeklyRent(a){return Math.round(a.p*12/52)}
+function cost(a){return $('period').value==='week'?weeklyRent(a):a.p}
 function results(){
  const term=$('keyword').value, low=+$('low').value,high=$('high').value===''?Infinity:+$('high').value
  const ref=+$('centerAt').value
@@ -58,4 +59,9 @@ function resetSearch(){
 function emptyState(){
  let invalid=+ $('low').value<0||+$('high').value<0||($('high').value!==''&&+$('low').value>+$('high').value)
  return '<p>'+(invalid?'请检查租金上下限。':$('saved').classList.contains('on')?'当前条件下没有收藏房源。':'没有同时符合全部条件的挂牌。')+'</p><button onclick="resetSearch()">清除筛选，查看全部</button>'
+}
+function rentLabel(a,primary=true){
+ const weekly=($('period').value==='week')===primary
+ const amount=weekly?weeklyRent(a):a.p
+ return '£'+amount.toLocaleString('en-GB')+(weekly?' / 周':' / 月')
 }

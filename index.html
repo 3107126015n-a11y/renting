@@ -1,75 +1,17 @@
 <!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Bloomsbury · 租房地图</title><link rel=stylesheet href=leaflet.css><style>
 *{box-sizing:border-box}body{margin:0;color:#173934;background:#f9f9f5;font:14px system-ui,"PingFang SC",sans-serif}header,nav,.row{display:flex;align-items:center;gap:12px}header,nav{padding:0 24px;background:white;border-bottom:1px solid #dce2dc;height:72px}header b{font: bold 26px Georgia;letter-spacing:-1px}header i{background:#174e42;color:#fff;border-radius:12px;padding:8px 12px;font: bold 21px Georgia}nav{height:61px;flex-wrap:wrap}button,select,a{font:inherit;cursor:pointer;color:inherit}button,select{padding:9px 13px;background:white;border:1px solid #d7ddd8;border-radius:9px}button:hover,select:hover,.on{background:#e0efe7;border-color:#307661}a{color:#126753}small,.muted{font-size:12px;color:#637672}.end{margin-left:auto}main{display:grid;grid-template-columns:385px 1fr;height:calc(100dvh - 133px)}aside{overflow:auto;padding:20px}#map{height:100%;background:#e5ebe5}.card{width:100%;text-align:left;padding:16px;margin-top:12px;border-radius:14px}.card strong{font: bold 18px Georgia}.badge{border-radius:50%;display:grid;place-items:center;font-weight:bold;width:39px;height:39px;background:#dfefe5;color:#13573e}.price{font-size:20px;font-weight:650}p{line-height:1.65;margin:9px 0}.tag{color:#865127;background:#f9eedc;padding:4px 7px;border-radius:5px;font-size:12px}.pin{white-space:nowrap;width:max-content;transform:translate(-50%,-50%);background:#154f45;color:white;font:600 13px system-ui;border:2px solid white;box-shadow:0 2px 7px #1234;border-radius:20px;padding:6px 11px;cursor:pointer}.active{background:#c25329}.school{background:#26375b}.leaflet-tile{filter:saturate(.52)}dialog{border:none;border-radius:18px;width:min(500px,94vw);padding:25px;color:inherit}dialog::backdrop{background:#10282466}h2{font: bold 25px Georgia;margin:10px 0}h3{margin-bottom:6px}input{accent-color:#185744}meter{width:110px}#sheet{position:absolute;z-index:999;bottom:24px;left:18px;width:min(340px,94%);background:white;padding:18px;border-radius:15px;box-shadow:0 6px 32px #2333}section{position:relative;min-width:0}.link{display:inline-block;background:#174e42;color:white;padding:10px 14px;border-radius:8px;text-decoration:none}.close{float:right;padding:4px 10px;font-size:17px}#sheet p{font-size:13px}.line{display:flex;justify-content:space-between;margin:7px 0;font-size:13px}.leaflet-control-attribution{font-size:10px!important}
 @media(max-width:800px){header,nav{padding:10px;height:auto;gap:6px}header b{font-size:19px}header i,.wide{display:none}button,select{font-size:12px;padding:8px}main{display:flex;flex-direction:column-reverse;height:auto}section{height:49dvh}aside{padding:12px}#sheet{max-height:95%;overflow:auto;bottom:12px;left:3%}nav small{width:100%}}
-#layers{overflow:auto;flex-wrap:nowrap;height:55px}#layers button{white-space:nowrap;border-radius:22px}#layers button.on{background:#174e42;color:white}#layers button:last-child{margin-left:auto}#filters[hidden]{display:none}main{height:calc(100dvh - 188px)}body:has(#filters[hidden]) main{height:calc(100dvh - 127px)}#sheet{max-height:92%;overflow:auto}.near,.forum{display:block;width:100%;text-align:left;padding:9px 0;border:none;border-radius:0;border-bottom:1px solid #e7ebe6;text-decoration:none;font-size:13px}.forum{padding:14px 0;font-size:16px}.forum:hover{background:#eff6ef}.pin{font-size:12px;padding:5px 8px}@media(max-width:800px){main,body:has(#filters[hidden]) main{height:auto}#layers button{padding:7px 10px}#layers{padding:6px;height:48px}#filters{flex-wrap:wrap}#sheet{max-height:94%}#map{scroll-margin:30px}}</style><link rel=stylesheet href="view.css?v=4">
+#layers{overflow:auto;flex-wrap:nowrap;height:55px}#layers button{white-space:nowrap;border-radius:22px}#layers button.on{background:#174e42;color:white}#layers button:last-child{margin-left:auto}#filters[hidden]{display:none}main{height:calc(100dvh - 188px)}body:has(#filters[hidden]) main{height:calc(100dvh - 127px)}#sheet{max-height:92%;overflow:auto}.near,.forum{display:block;width:100%;text-align:left;padding:9px 0;border:none;border-radius:0;border-bottom:1px solid #e7ebe6;text-decoration:none;font-size:13px}.forum{padding:14px 0;font-size:16px}.forum:hover{background:#eff6ef}.pin{font-size:12px;padding:5px 8px}@media(max-width:800px){main,body:has(#filters[hidden]) main{height:auto}#layers button{padding:7px 10px}#layers{padding:6px;height:48px}#filters{flex-wrap:wrap}#sheet{max-height:94%}#map{scroll-margin:30px}}</style><link rel=stylesheet href="view.css?v=5">
 <header><i>B</i><b>Bloomsbury</b><span class=wide> /　UCL 租房地图</span><button class=end onclick="weights()">评分权重</button><button onclick="sources()">数据来源 ↗</button></header>
-<nav id=layers></nav><div id=placeBar hidden><input type=search id=placeQ placeholder="在此分类查地点、街道、邮编或介绍" aria-label="搜索生活地点"></div><nav id=filters><input type=search id=keyword placeholder="街名、楼名、区域或房型，如 Russell Studio" aria-label="搜索整租"><select id=area><option value="">全部区域</option><option>Bloomsbury</option><option>Fitzrovia</option><option>Kings-Cross</option><option>Holborn</option></select><div class=row><select id=period aria-label="计价周期"><option value=week>周租 £</option><option value=month>月租 £</option></select><input id=low type=number min=0 placeholder="最低" aria-label="最低租金">–<input id=high type=number min=0 placeholder="最高" aria-label="最高租金"></div><div class=row>距<select id=centerAt aria-label="选择距离起点"></select><select id=rangeM aria-label="直线范围"><option value="">不限距离</option><option value=300>300 m 内</option><option value=500>500 m 内</option><option value=800>800 m 内</option><option value=1000>1 km 内</option><option value=1500>1.5 km 内</option></select></div><select id=kind><option value=2>全部整租</option><option value=0>Studio</option><option value=1>一室一厅</option></select><button id=quiet>仅看内院</button><button id=saved>♡ 收藏</button><button id=reset>重置</button><small class=end>2026.12.23 挂牌快照 · 2027 秋季空房待确认</small></nav>
+<nav id=layers></nav><div id=placeBar hidden><input type=search id=placeQ placeholder="在此分类查地点、街道、邮编或介绍" aria-label="搜索生活地点"></div><nav id=filters><input type=search id=keyword placeholder="街名、楼名、区域或房型，如 Russell Studio" aria-label="搜索整租"><select id=area><option value="">全部区域</option><option>Bloomsbury</option><option>Fitzrovia</option><option>Kings-Cross</option><option>Holborn</option></select><div class=row><select id=period aria-label="计价周期"><option value=week>周租 £</option><option value=month>月租 £</option></select><input id=low type=number min=0 placeholder="最低" aria-label="最低租金">–<input id=high type=number min=0 placeholder="最高" aria-label="最高租金"></div><div class=row>距<select id=centerAt aria-label="选择距离起点"></select><select id=rangeM aria-label="直线范围"><option value="">不限距离</option><option value=300>300 m 内</option><option value=500>500 m 内</option><option value=800>800 m 内</option><option value=1000>1 km 内</option><option value=1500>1.5 km 内</option></select></div><select id=kind><option value=2>全部整租</option><option value=0>Studio</option><option value=1>一室一厅</option></select><button id=quiet>仅看内院</button><button id=saved>♡ 收藏</button><button id=compare onclick="compareSaved()">对比收藏</button><button id=reset>重置</button><small class=end>2026.12.23 挂牌快照 · 2027 秋季空房待确认</small></nav>
 <main><aside><div class=row><b id=count></b><select class=end id=sort><option>相关度与评分</option><option>租金从低到高</option><option>距离最近</option></select></div><p class=muted id=sub>按月显示英镑租金 · 距离为至 IOE 的直线距离</p><div id=list></div></aside><section><div id=map></div><div id=views><button id=flat class=chosen onclick="tilt(false)">平面</button><button id=angled onclick="tilt(true)">2.5D 立体</button><button onclick="hide();m.setView(ioe,16)">回到 IOE</button></div><div id=notice hidden></div><div id=sheet hidden></div></section></main>
+<dialog id=comparison aria-labelledby=compareTitle>
+ <form method=dialog><button class=close aria-label="关闭对比">×</button></form>
+ <h2 id=compareTitle>收藏对比</h2>
+ <div id=compareBody></div>
+</dialog>
 <dialog id=box></dialog>
-<script>
-const aliases=['布鲁姆斯伯里 布卢姆斯伯里','菲茨罗维亚 菲茨罗伊','国王十字 国王十字站','霍尔本']
-const areas=['Bloomsbury','Fitzrovia','Kings-Cross','Holborn']
-const norm=t=>String(t).normalize('NFKC').toLowerCase().replace(/[’'‘]/g,'').replace(/[-.,·/]/g,' ').replace(/\bst\b/g,'street').replace(/\brd\b/g,'road').replace(/\bsq\b/g,'square').replace(/\bpl\b/g,'place').replace(/\bgdns\b/g,'gardens').replace(/\s+/g,' ').trim()
-function region(a){return regions[a.id-15]||([7,11,14].includes(a.id)?'Holborn':'Bloomsbury')}
-function nearWord(a,b){
- if(a.length<5||!/^([a-z]+)$/.test(a)||Math.abs(a.length-b.length)>1)return false
- if(a.length>b.length)[a,b]=[b,a]
- let i=0;while(i<a.length&&a[i]==b[i])i++
- if(a.length!==b.length)return a.slice(i)==b.slice(i+1)
- return a.slice(i+1)==b.slice(i+1)||(a[i]==b[i+1]&&a[i+1]==b[i]&&a.slice(i+2)==b.slice(i+2))
-}
-function matchText(q,title,extra){
- const t=norm(title),s=t+' '+norm(extra)
- let rank=0
- for(const term of norm(q).split(' ').filter(Boolean)){
- if(t.split(' ').includes(term))rank+=8
- else if(t.includes(term))rank+=5
- else if(s.includes(term))rank+=2
- else if(t.split(' ').some(word=>nearWord(term,word)))rank+=1
- else return -1
- }
- return rank
-}
-function cost(a){return $('period').value=='week'?Math.round(a.p*12/52):a.p}
-function results(){
- const term=$('keyword').value, low=+$('low').value,high=$('high').value===''?Infinity:+$('high').value
- const ref=+$('centerAt').value
- const origin=ref<0?ioe:places[ref][1]
- return data.filter(a=>{
- const area=region(a)
- a.from=dist(origin,[a.y,a.x])
- const words=[area,aliases[areas.indexOf(area)],a.s,a.n,a.b?'一居 一室一厅 一房 1bed':'studio 开间 单间',a.q?'内院 安静':'',a.f>50?'部分包费':'',a.f==100?'包账单':'',a.name.includes('Russell')?'罗素':'',a.name.includes('Cartwright')?'卡特赖特':'',a.name.includes('Paramount')?'派拉蒙':''].join(' ')
- a.relevance=matchText(term,a.name,words)
- return a.relevance>=0&&(!$('area').value||$('area').value==area)&&cost(a)>=low&&cost(a)<=high&&(!$('rangeM').value||a.from<=+$('rangeM').value)&&($('kind').value==2||a.b==$('kind').value)&&(!$('quiet').classList.contains('on')||a.q)&&(!$('saved').classList.contains('on')||fav.includes(a.id))
- })
-}
-function initSearch(){
- $('centerAt').innerHTML='<option value="-1">IOE 学院</option>'+places.map(([n],i)=>'<option value="'+i+'">'+n+'</option>').join('')
- $('keyword').oninput=$('high').oninput=$('low').oninput=()=>{refresh()}
- $('period').onchange=()=>{const weekly=$('period').value==='week'
- for(const k of ['low','high'])if($(k).value!=='')$(k).value=Math.round($(k).value*(weekly?12/52:52/12))
- refresh()}
- $('rangeM').onchange=refresh
- $('centerAt').onchange=()=>{$('sort').selectedIndex=2;refresh()}
- $('placeQ').oninput=()=>{$('sheet').hidden=true;exploreReset()}
- $('layers').insertAdjacentElement('afterend',$('placeBar'))
-}
-function exploreReset(){pins.clearLayers();explore()}
-function around(i){
- $('centerAt').value=i;$('rangeM').value='800';$('sort').selectedIndex=2;switchTo(-1)
-}
-function resetSearch(){
- for(const id of ['keyword','low','high','placeQ'])$(id).value=''
- document.querySelectorAll('select').forEach(x=>x.selectedIndex=0)
- for(let i of ['saved','quiet'])$(i).classList.remove('on')
- switchTo(-1)
-}
-function emptyState(){
- let invalid=+ $('low').value<0||+$('high').value<0||($('high').value!==''&&+$('low').value>+$('high').value)
- return '<p>'+(invalid?'请检查租金上下限。':$('saved').classList.contains('on')?'当前条件下没有收藏房源。':'没有同时符合全部条件的挂牌。')+'</p><button onclick="resetSearch()">清除筛选，查看全部</button>'
-}
-
-</script><script src=leaflet.js></script><script src="data.js?v=2"></script><script>
+<script src="search.js"></script><script src=leaflet.js></script><script src="data.js?v=2"></script><script>
 const $=id=>document.getElementById(id),ioe=[51.52355,-.12815],op='https://www.openrent.co.uk/property-to-rent/london/studio-flat-',ot='https://www.onthemarket.com/details/',zo='https://www.zoopla.co.uk/to-rent/details/'
 const data=[
 ['Paramount Court',2250,51.5242,-.1368,0,1,85,'主窗朝内院，独立带窗厨房。含暖气和热水，最短 12 个月。','OpenRent',op+'paramount-court-wc1e/3142919'],
@@ -85,29 +27,37 @@ const m=L.map('map',{zoomSnap:.25,zoomControl:false}).setView(ioe,15),pins=L.lay
 L.control.zoom({position:'topright'}).addTo(m)
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19}).addTo(m)
 const names=['安静线索','通勤距离','租金压力','空间分区','账单覆盖'],def=[35,25,20,10,10]
-let w=def.slice(),fav=JSON.parse(localStorage.ioefav||'[]'),sel=-1,visible=[]
+function readFavorites(){
+ try{
+  const ids=JSON.parse(localStorage.ioefav||'[]')
+  return Array.isArray(ids)?[...new Set(ids.filter(id=>Number.isInteger(id)&&data[id]))]:[]
+ }catch{return []}
+}
+let w=def.slice(),fav=readFavorites(),sel=-1,visible=[]
+function scoreListing(a){a.v=[a.q?85:50,Math.max(0,100-a.d/20),Math.max(0,Math.min(100,(600-a.p*12/52)*.4)),a.b?100:[0,1,37].includes(a.id)?75:55,a.f];a.score=Math.round(a.v.reduce((t,v,i)=>t+v*w[i],0)/w.reduce((a,b)=>a+b))}
 function draw(fit=true){
 pins.clearLayers();if(mode>=0)return explore()
 visible=results()
 const originId=+$('centerAt').value
-$('sub').textContent='距 '+$('centerAt').selectedOptions[0].text+' · 直线约数 · 周租取整 · 评分按 IOE'
-for(let a of visible){a.v=[a.q?85:50,Math.max(0,100-a.d/20),Math.max(0,Math.min(100,(600-a.p*12/52)*.4)),a.b?100:[0,1,37].includes(a.id)?75:55,a.f];a.score=Math.round(a.v.reduce((t,v,i)=>t+v*w[i],0)/w.reduce((a,b)=>a+b))}
+$('sub').textContent='距 '+$('centerAt').selectedOptions[0].text+' · 直线约数 · 地图显示'+($('period').value==='week'?'周租（取整）':'月租')+' · 评分按 IOE'
+visible.forEach(scoreListing)
+$('compare').textContent='对比收藏 ('+fav.length+')'
 visible.sort((a,b)=>[b.relevance-a.relevance||b.score-a.score,a.p-b.p,a.from-b.from][$('sort').selectedIndex])
 $('count').textContent=visible.length+' 条整租挂牌'
-$('list').innerHTML=visible.map(a=>`<button class="card ${sel==a.id?'on':''}" onclick="show(${a.id})"><div class=row><strong>${a.name}</strong><span class="end badge">${a.score}</span></div><div class=row><span class=price>£${a.p.toLocaleString()}</span><small>/ 月　£${Math.round(a.p*12/52)} / 周</small><span class=end>${fav.includes(a.id)?'♥':''}</span></div><p>${a.b?'一室一厅':'Studio'}　·　${a.from} m　·　${a.s}</p><small class=tag>${a.q?'主窗朝内院':'隔音待核实'}</small> <small>${a.date||'详情页可读'}</small></button>`).join('')||emptyState()
+$('list').innerHTML=visible.map(a=>`<button class="card ${sel==a.id?'on':''}" onclick="show(${a.id})"><div class=row><strong>${a.name}</strong><span class="end badge">${a.score}</span></div><div class=row><span class=price>${rentLabel(a)}</span><small>${rentLabel(a,false)}</small><span class=end>${fav.includes(a.id)?'♥':''}</span></div><p>${a.b?'一室一厅':'Studio'}　·　${a.from} m　·　${a.s}</p><small class=tag>${a.q?'主窗朝内院':'隔音待核实'}</small> <small>${a.date||'详情页可读'}</small></button>`).join('')||emptyState()
 let groups={}
 for(let a of visible)(groups[a.y+','+a.x]??=[]).push(a)
 function pin(pos,label,cls,fn){let t=L.marker(pos,{title:label,icon:L.divIcon({className:'',iconSize:[0,0],html:'<div class="pin '+cls+'">'+label+'</div>'})}).addTo(pins);t.on('click',fn);if(cls)t.setZIndexOffset(900)}
 pin(ioe,'◆ IOE 学院','school',()=>m.setView(ioe,17))
-for(let g of Object.values(groups)){let a=g[0];pin([a.y,a.x],'£'+Math.min(...g.map(x=>x.p))+(g.length>1?' 起 · '+g.length:''),g.some(x=>x.id==sel)?'active':'',()=>show(a.id))}
+for(let g of Object.values(groups)){let a=g[0];pin([a.y,a.x],'£'+Math.min(...g.map(cost))+($('period').value==='week'?'/周':'/月')+(g.length>1?' 起 · '+g.length:''),g.some(x=>x.id==sel)?'active':'',()=>show(a.id))}
 if(originId>=0)pin(places[originId][1],'◎ '+places[originId][0],'school',()=>m.setView(places[originId][1],17))
 if(fit)m.fitBounds([originId<0?ioe:places[originId][1],...visible.map(a=>[a.y,a.x])],{padding:[60,60],maxZoom:16,animate:false})
 }
 function show(id){if(innerWidth<=800)$('map').scrollIntoView({block:'center'});sel=id;draw(false);let a=data[id],same=visible.filter(v=>a.x==v.x&&a.y==v.y)
-$('sheet').hidden=false;$('sheet').innerHTML=`<button class=close onclick="hide()">×</button><small>${a.s} · 位置约数</small><h2>${a.name}</h2>${same.length>1?same.map(t=>'<button class="'+(id==t.id?'on':'')+'" onclick="show('+t.id+')">£'+t.p+'</button>').join(' '):''}<p>£${a.p}/月 · 年租 £${a.p*12} · ${a.score} 分</p><p>${a.n}</p>${names.map((n,i)=>'<div class=line>'+n+((i==0&&!a.q)||(i==4&&a.f==50)?' (未知)':'')+'<span><meter max=100 value='+a.v[i]+'></meter> '+Math.round(a.v[i])+'</span></div>').join('')}<p><a target=_blank href="https://www.google.com/maps/dir/?api=1&origin=${a.y},${a.x}&destination=20+Bedford+Way+London&travelmode=walking">步行至 IOE ↗</a></p><a class=link target=_blank href="${a.url}">查看原始挂牌 ↗</a> <button onclick="save(${id})">${fav.includes(id)?'♥ 已收藏':'♡ 收藏'}</button>${nearby(a)}`
+$('sheet').hidden=false;$('sheet').innerHTML=`<button class=close onclick="hide()">×</button><small>${a.s} · 位置约数</small><h2>${a.name}</h2>${same.length>1?same.map(t=>'<button class="'+(id==t.id?'on':'')+'" onclick="show('+t.id+')">£'+cost(t)+'</button>').join(' '):''}<p>${rentLabel(a)} · ${rentLabel(a,false)}<br>年租 £${a.p*12} · ${a.score} 分</p><p>${a.n}</p>${names.map((n,i)=>'<div class=line>'+n+((i==0&&!a.q)||(i==4&&a.f==50)?' (未知)':'')+'<span><meter max=100 value='+a.v[i]+'></meter> '+Math.round(a.v[i])+'</span></div>').join('')}<p><a target=_blank href="https://www.google.com/maps/dir/?api=1&origin=${a.y},${a.x}&destination=20+Bedford+Way+London&travelmode=walking">步行至 IOE ↗</a></p><a class=link target=_blank href="${a.url}">查看原始挂牌 ↗</a> <button onclick="save(${id})">${fav.includes(id)?'♥ 已收藏':'♡ 收藏'}</button>${nearby(a)}`
 if(typeof tilted!=="undefined"&&tilted&&m.getZoom()<16)m.setZoom(16,{animate:false});if(innerWidth>800)m.panTo(m.unproject(m.project([a.y,a.x]).subtract([Math.min(160,m.getSize().x/5),0])))
 else m.panTo([a.y,a.x])}
-function save(i){fav=fav.includes(i)?fav.filter(x=>x!=i):fav.concat(i);localStorage.ioefav=JSON.stringify(fav);if($('saved').classList.contains('on')&&!fav.includes(i))hide();else show(i)}
+function save(i){fav=fav.includes(i)?fav.filter(x=>x!=i):fav.concat(i);try{localStorage.ioefav=JSON.stringify(fav)}catch{alert('浏览器无法保存收藏，本次更改仅在当前页面有效。')};if($('saved').classList.contains('on')&&!fav.includes(i))hide();else show(i)}
 function hide(){sel=-1;$('sheet').hidden=true;draw(false)}
 function refresh(){sel=-1;$('sheet').hidden=true;m.invalidateSize();draw();document.querySelector('aside').scrollTop=0}
 for(let i of ['sort','kind','area'])$(i).onchange=refresh
@@ -146,7 +96,7 @@ function spot(i){
  const [name,pos,desc,addr]=places[i]
  const closest=results().map(a=>[dist(pos,[a.y,a.x]),a]).sort((a,b)=>a[0]-b[0]).slice(0,3)
  $('sheet').hidden=false
- $('sheet').innerHTML=`<button class=close onclick="this.parentNode.hidden=true">×</button><small>${cats[cat(i)]} · 距 IOE 约 ${dist(pos,ioe)} m</small><h2>${name}</h2><p>${desc}<br>${addr}</p><a target=_blank class=link href="${placeUrl(i)}">查路线、照片与营业时间 ↗</a><button onclick="around(${i})">查附近 800 米整租</button><h3>附近整租 · 保留筛选</h3>${closest.length?"":"暂无匹配，请放宽整租筛选。"}${closest.map(([d,a])=>`<button class=near onclick="goHome(${a.id})">${a.name} · £${a.p}/月　${d} m</button>`).join('')}`
+ $('sheet').innerHTML=`<button class=close onclick="this.parentNode.hidden=true">×</button><small>${cats[cat(i)]} · 距 IOE 约 ${dist(pos,ioe)} m</small><h2>${name}</h2><p>${desc}<br>${addr}</p><a target=_blank class=link href="${placeUrl(i)}">查路线、照片与营业时间 ↗</a><button onclick="around(${i})">查附近 800 米整租</button><h3>附近整租 · 保留筛选</h3>${closest.length?"":"暂无匹配，请放宽整租筛选。"}${closest.map(([d,a])=>`<button class=near onclick="goHome(${a.id})">${a.name} · ${rentLabel(a)}　${d} m</button>`).join('')}`
  m.setView(pos,16)
  if(innerWidth<=800)$('map').scrollIntoView({block:'center'})
 }
@@ -169,4 +119,4 @@ function community(){
 }
 $('layers').innerHTML=['整租',...cats].map((c,i)=>'<button onclick="switchTo('+(i-1)+')">'+c+'</button>').join('')+'<button onclick="community()">社区论坛 ↗</button>'
 initSearch();switchTo(-1)
-</script><script src=view.js></script></html>
+</script><script src=comparison.js></script><script src=view.js></script></html>
