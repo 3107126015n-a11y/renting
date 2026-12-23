@@ -25,7 +25,7 @@ const data=[
 ].map(([name,p,y,x,b,q,f,n,s,url,date],id)=>({id,name,p,y,x,b,q,f,n,s,url,date,d:Math.round(L.latLng(y,x).distanceTo(ioe)/10)*10}))
 const m=L.map('map',{zoomSnap:.25,zoomControl:false}).setView(ioe,15),pins=L.layerGroup().addTo(m)
 L.control.zoom({position:'topright'}).addTo(m)
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19}).addTo(m)
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19,updateWhenIdle:true,updateWhenZooming:false}).addTo(m)
 const names=['安静线索','通勤距离','租金压力','空间分区','账单覆盖'],def=[35,25,20,10,10]
 function readFavorites(){
  try{
@@ -44,7 +44,7 @@ visible.forEach(scoreListing)
 $('compare').textContent='对比收藏 ('+fav.length+')'
 visible.sort((a,b)=>[b.relevance-a.relevance||b.score-a.score,a.p-b.p,a.from-b.from][$('sort').selectedIndex])
 $('count').textContent=visible.length+' 条整租挂牌'
-$('list').innerHTML=visible.map(a=>`<button class="card ${sel==a.id?'on':''}" onclick="show(${a.id})"><div class=row><strong>${a.name}</strong><span class="end badge">${a.score}</span></div><div class=row><span class=price>${rentLabel(a)}</span><small>${rentLabel(a,false)}</small><span class=end>${fav.includes(a.id)?'♥':''}</span></div><p>${a.b?'一室一厅':'Studio'}　·　${a.from} m　·　${a.s}</p><small class=tag>${a.q?'主窗朝内院':'隔音待核实'}</small> <small>${a.date||'详情页可读'}</small></button>`).join('')||emptyState()
+$('list').innerHTML=visible.map(a=>`<button class="card ${sel==a.id?'on':''}" onclick="show(${a.id})"><div class=row><strong>${a.name}</strong><span class="end badge">${a.score}</span></div><div class=row><span class=price>${rentLabel(a)}</span><small>${rentLabel(a,false)}</small><span class="end heart">${fav.includes(a.id)?'♥':''}</span></div><p>${a.b?'一室一厅':'Studio'}　·　${a.from} m　·　${a.s}</p><small class=tag>${a.q?'主窗朝内院':'隔音待核实'}</small> <small>${a.date||'详情页可读'}</small></button>`).join('')||emptyState()
 let groups={}
 for(let a of visible)(groups[a.y+','+a.x]??=[]).push(a)
 function pin(pos,label,cls,fn){let t=L.marker(pos,{title:label,icon:L.divIcon({className:'',iconSize:[0,0],html:'<div class="pin '+cls+'">'+label+'</div>'})}).addTo(pins);t.on('click',fn);if(cls)t.setZIndexOffset(900)}
@@ -53,12 +53,32 @@ for(let g of Object.values(groups)){let a=g[0];pin([a.y,a.x],'£'+Math.min(...g.
 if(originId>=0)pin(places[originId][1],'◎ '+places[originId][0],'school',()=>m.setView(places[originId][1],17))
 if(fit)m.fitBounds([originId<0?ioe:places[originId][1],...visible.map(a=>[a.y,a.x])],{padding:[60,60],maxZoom:16,animate:false})
 }
-function show(id){if(innerWidth<=800)$('map').scrollIntoView({block:'center'});sel=id;draw(false);let a=data[id],same=visible.filter(v=>a.x==v.x&&a.y==v.y)
+function selectListing(id){
+ sel=id
+ const item=data[id]
+ const cards=$('list').children
+ visible.forEach((a,i)=>cards[i].classList.toggle('on',a.id===id))
+ pins.eachLayer(marker=>{
+  const pin=marker.getElement()?.querySelector('.pin:not(.school)')
+  if(pin)pin.classList.toggle('active',!!item&&marker.getLatLng().equals([item.y,item.x]))
+ })
+ layout()
+}
+function show(id){if(innerWidth<=800)$('map').scrollIntoView({block:'center'});selectListing(id);let a=data[id],same=visible.filter(v=>a.x==v.x&&a.y==v.y)
 $('sheet').hidden=false;$('sheet').innerHTML=`<button class=close onclick="hide()">×</button><small>${a.s} · 位置约数</small><h2>${a.name}</h2>${same.length>1?same.map(t=>'<button class="'+(id==t.id?'on':'')+'" onclick="show('+t.id+')">£'+cost(t)+'</button>').join(' '):''}<p>${rentLabel(a)} · ${rentLabel(a,false)}<br>年租 £${a.p*12} · ${a.score} 分</p><p>${a.n}</p>${names.map((n,i)=>'<div class=line>'+n+((i==0&&!a.q)||(i==4&&a.f==50)?' (未知)':'')+'<span><meter max=100 value='+a.v[i]+'></meter> '+Math.round(a.v[i])+'</span></div>').join('')}<p><a target=_blank href="https://www.google.com/maps/dir/?api=1&origin=${a.y},${a.x}&destination=20+Bedford+Way+London&travelmode=walking">步行至 IOE ↗</a></p><a class=link target=_blank href="${a.url}">查看原始挂牌 ↗</a> <button onclick="save(${id})">${fav.includes(id)?'♥ 已收藏':'♡ 收藏'}</button>${nearby(a)}`
 if(typeof tilted!=="undefined"&&tilted&&m.getZoom()<16)m.setZoom(16,{animate:false});if(innerWidth>800)m.panTo(m.unproject(m.project([a.y,a.x]).subtract([Math.min(160,m.getSize().x/5),0])))
 else m.panTo([a.y,a.x])}
-function save(i){fav=fav.includes(i)?fav.filter(x=>x!=i):fav.concat(i);try{localStorage.ioefav=JSON.stringify(fav)}catch{alert('浏览器无法保存收藏，本次更改仅在当前页面有效。')};if($('saved').classList.contains('on')&&!fav.includes(i))hide();else show(i)}
-function hide(){sel=-1;$('sheet').hidden=true;draw(false)}
+function save(i){fav=fav.includes(i)?fav.filter(x=>x!=i):fav.concat(i);try{localStorage.ioefav=JSON.stringify(fav)}catch{alert('浏览器无法保存收藏，本次更改仅在当前页面有效。')};if($('saved').classList.contains('on')&&!fav.includes(i)){
+ sel=-1
+ $('sheet').hidden=true
+ draw(false)
+}else{
+ $('compare').textContent='对比收藏 ('+fav.length+')'
+ $('list').querySelector('.card.on .heart').textContent=fav.includes(i)?'♥':''
+ show(i)
+}
+}
+function hide(){$('sheet').hidden=true;if(mode<0)selectListing(-1)}
 function refresh(){sel=-1;$('sheet').hidden=true;m.invalidateSize();draw();document.querySelector('aside').scrollTop=0}
 for(let i of ['sort','kind','area'])$(i).onchange=refresh
 for(let i of ['saved','quiet'])$(i).onclick=()=>{$(i).classList.toggle('on');refresh()}
@@ -119,4 +139,4 @@ function community(){
 }
 $('layers').innerHTML=['整租',...cats].map((c,i)=>'<button onclick="switchTo('+(i-1)+')">'+c+'</button>').join('')+'<button onclick="community()">社区论坛 ↗</button>'
 initSearch();switchTo(-1)
-</script><script src=comparison.js></script><script src=view.js></script></html>
+</script><script src=comparison.js></script><script src=buildings.js></script><script src="view.js?v=2"></script></html>
