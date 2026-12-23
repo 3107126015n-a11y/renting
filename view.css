@@ -1,0 +1,39 @@
+section{overflow:hidden;isolation:isolate}
+#map.tilt{height:150%;top:-25%;transform:scaleY(.666667);transform-origin:center}
+.tilt .pin{transform:translate(-50%,-50%) scaleY(1.5)}
+.tilt .leaflet-control-zoom,.tilt .leaflet-control-attribution{transform:scaleY(1.5);transform-origin:top right}
+.tilt .leaflet-control-attribution{transform-origin:bottom right}
+.tilt .leaflet-tile{filter:grayscale(.68) brightness(1.04)}
+#views{position:absolute;z-index:800;left:14px;top:14px;display:flex;background:white;padding:4px;border-radius:12px;box-shadow:0 2px 12px #102d3728}
+#views button{font-weight:650;border:0}
+.chosen,#views button.chosen{background:#143c38;color:white}
+#notice{position:absolute;bottom:20px;right:6px;z-index:750;background:white;padding:4px 7px;font-size:11px}
+.pin{font-size:13px!important;box-shadow:0 2px 5px #18323655}
+.pin.school{border-radius:5px;background:#203670;letter-spacing:.6px}
+.pin.active{background:#bc4218}
+.pin.dot:not(:hover){padding:0;width:14px;height:14px;color:transparent;overflow:hidden}
+.leaflet-marker-icon:hover{z-index:9999!important}
+#list .card.on{border:2px solid #bc4218;background:#fff5ec}
+#list .muted,small{color:#475f5a}
+#list .card strong{font-family:system-ui;font-size:16px}
+#list .badge{font-size:14px}
+#sheet{z-index:1200}
+#layers button{font-weight:600}
+#layers button.on{box-shadow:inset 0 -3px 0 #55b59d}
+#filters{height:auto;min-height:61px;padding-block:8px}
+body{display:flex;flex-direction:column;height:100dvh}
+main,body:has(#filters[hidden]) main{height:auto;min-height:0;flex:1}
+header,nav{flex-shrink:0}
+@media(max-width:800px){body{display:block;height:auto}#views{top:8px;left:8px}#views button{font-size:12px;padding:8px}#notice{max-width:95%;font-size:10px}section{height:52dvh}}
+#filters{gap:8px;padding:10px 22px;align-content:center}
+#filters input,#placeQ{font:inherit;color:inherit;border:1px solid #bdcbc5;border-radius:8px;padding:10px;background:white;min-width:0}
+#keyword{width:clamp(240px,24vw,410px);flex:1 auto}
+#filters input[type=number]{width:82px}
+#centerAt{max-width:170px}
+#filters .row{gap:5px}
+#filters button,#filters select{padding:9px}
+#placeBar{padding:8px 22px;background:white;border-bottom:1px solid #ddd}
+#placeQ{width:min(100%,480px)}
+#filters[hidden],#placeBar[hidden]{display:none}
+#filters button.on{background:#174e42;color:white}
+@media(max-width:800px){#filters{padding:7px;gap:5px;font-size:12px}#filters input,#filters select,#filters button{padding:6px}#keyword{width:100%}#centerAt{max-width:130px}#filters input[type=number]{width:70px}#filters small{margin:0}#placeBar{padding:6px}}
