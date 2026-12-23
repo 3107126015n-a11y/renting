@@ -4,7 +4,16 @@
 
 围绕 UCL Institute of Education 的独立整租和街区生活地图。支持中英文关键词、价格范围、周租与月租切换、附近房源、收藏与自定义评分。
 
-## 学生公寓优先
+## 研究生公寓地图
+
+从「研究生公寓」或路径 `/#halls` 进入。按公寓浏览，再按渠道选择房型。数字标记可放大，绿色价格为当前筛选下每周起价，橙色为选中的楼。此图层按通勤或周租排序，独立于普通整租的偏好评分与收藏。房型收藏保存在浏览器的 `ioeRoomKeys`，使用公寓、渠道和房型识别。
+
+- `hall-data.js` 包含 8 家公寓。29 条学校报价来自 [UCL 2026/27 费用表](https://www.ucl.ac.uk/study/accommodation/fees-guidance-and-payment/fees-and-contract-dates-2026-27)、[上一学年费用表](https://www.ucl.ac.uk/study/accommodation/fees-guidance-and-payment/fees-and-contract-dates-2025-26) 及各楼介绍页。Canary Wharf 仅列明确面向返校生的两种房型，新研究生资格需确认。另列 [King’s Cross 直订](https://uk.urbanest.com/locations/kings-cross/) 3 种起价。可供床位不代表实际入住数或实时库存。
+- 照片和位置见每栋楼的官方链接。缩略图来自 UCL、University of London 和 urbanest，版权归原权利人所有。房型没有对应照片时，标注公共区域、外观或同楼参考图。图库使用本地 WebP 并延迟加载。
+- 通勤用 [TfL Journey Planner](https://tfl.gov.uk/plan-a-journey/) 查询至 20 Bedford Way 的方案，按 2027-01-12 09:00 前到达，参数为 `timeIs=Arriving`。坐标见各楼 pos，终点为 51.52355,-0.12815。选择步行或换乘较少的公共交通方案，分钟数取自旅程总时长。实时路线可能不同。
+- 使用 `python3 tests/halls.py` 验证手机和桌面交互，依赖与整租测试相同。
+
+## 整租评分中的学生公寓优先
 
 在详情核对原始挂牌后，可手动标记或取消学生公寓。标记按挂牌链接保存在当前浏览器。搜索「学生公寓」可查看已标记房源。当前快照未提供明确的学生公寓分类。
 

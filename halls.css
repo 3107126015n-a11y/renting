@@ -1,0 +1,44 @@
+#hallFilters:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#fff;padding:10px 22px;border-bottom:1px solid #dce2dc}
+#hallFilters input{border:1px solid #bdcbc5;background:white;border-radius:9px;color:inherit;font:inherit;padding:10px;min-width:0}
+#hallQ{flex:1;max-width:380px}
+#hallFilters label{white-space:nowrap}
+#hallMax{width:85px}
+#hallFilters button[aria-pressed=true]{background:#174e42;color:#fff}
+.housing main{grid-template-columns:min(410px,40vw) 1fr}
+.housing aside{scroll-margin-top:8px}
+.housing #sub:empty,.housing #count:only-child:empty{display:none}
+.housing aside:has(.hallBack)>.row{display:none}
+.housing aside h2{font:700 22px system-ui;line-height:1.25}
+.hallCard{display:grid;align-items:stretch;grid-template-columns:36% 1fr;gap:14px;padding:8px;width:100%;border-radius:15px;margin:10px 0;text-align:left}
+.hallCard img{object-fit:cover;width:100%;height:100%;min-height:108px;max-height:148px;border-radius:10px;align-self:center}
+.hallCard>span{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:4px 3px 4px 0}
+.hallCard strong{font:700 16px/1.22 system-ui}
+.hallFare{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums;color:#125642}
+.hallFare small{font-weight:400}
+.journey{font-size:13px;color:#245071}
+.hallBack{background:transparent;color:#17634c;border:0;padding:6px 0;font-weight:650}
+.hallRoute{background:#e5f0eb;border-radius:12px;padding:12px;margin-top:14px;font-size:13px}
+.hallRoute b{display:block;font-size:15px;margin-bottom:5px}
+.hallRoute p{margin:4px 0}
+.roomCard img{min-height:88px;max-height:115px}
+.roomPhoto{display:block;width:100%;max-height:32vh;object-fit:contain;background:#edf2ef;border-radius:10px;margin-bottom:6px}
+.hallWarning{color:#804514;background:#fff1da;border-radius:8px;padding:9px}
+.hallPin{display:block;transform:translate(-50%,-50%);border:2px solid white;background:#145544;color:white;border-radius:20px;white-space:nowrap;width:max-content;padding:6px 9px;box-shadow:0 2px 6px #182a3545;font:600 12px system-ui}
+.hallPin.group{background:#336457}
+.hallPin.focused,.hallIcon:hover .hallPin{background:#b74b21}
+.hallPin.campus{background:#203670;transform:translate(-50%,4px);border-radius:6px}
+.tilt .hallPin{scale:1 1.5;transform-origin:0 0}
+@media(max-width:800px){
+ #hallFilters:not([hidden]){gap:6px;padding:8px;font-size:12px}
+ #hallFilters button,#hallFilters select,#hallFilters input{padding:7px}
+ #hallFilters .end{margin-left:0;width:100%}
+ #hallQ{flex-basis:50%;max-width:none}
+ #hallMax{width:60px}
+ .housing section{height:43dvh;min-height:275px}
+ .housing main{display:flex}
+ .hallCard{gap:10px}
+ .hallCard strong{font-size:15px}
+}
+.housing #sourcesButton{margin-left:auto}
+.hallPin.campus{transform:translate(-50%,12px)}
+.hallIcon:focus-visible .hallPin{outline:3px solid #e59842}
