@@ -42,3 +42,42 @@
 .housing #sourcesButton{margin-left:auto}
 .hallPin.campus{transform:translate(-50%,12px)}
 .hallIcon:focus-visible .hallPin{outline:3px solid #e59842}
+
+/* Keep the image crop and the Leaflet marker anchor fixed during zoom. */
+.hallCard picture{display:block;overflow:hidden;border-radius:10px;align-self:center}
+.hallCard picture img{display:block;border-radius:0;aspect-ratio:1.16}
+.roomCard picture img{aspect-ratio:1.4}
+#photoOpen,#photoView button{display:block;position:relative;width:100%;padding:0;border:0;overflow:hidden;background:#edf2ef;cursor:zoom-in}
+#photoOpen{margin-bottom:6px}
+#photoOpen img{margin:0}
+#photoOpen span,#photoView span{position:absolute;right:10px;bottom:10px;color:white;background:#122920dc;padding:5px 10px;border-radius:16px;font-size:13px}
+#photoView{width:min(94vw,980px);max-width:96vw;max-height:94dvh;padding:0;background:transparent}
+#photoView::backdrop{background:#091918d9}
+#photoView button{cursor:zoom-out;background:#091918}
+#photoView img{display:block;width:100%;max-height:90dvh;object-fit:contain}
+#photoView span{top:12px;bottom:auto;font-size:22px;line-height:24px;border-radius:50%}
+@keyframes enterDetail{
+ from{opacity:0;transform:scale(.95)}
+ to{opacity:1;transform:scale(1)}
+}
+@keyframes enlargePhoto{
+ from{opacity:.5;transform:scale(.77)}
+ to{opacity:1;transform:scale(1)}
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open],#sheet:not([hidden]){animation:enterDetail .19s ease-out}
+ #photoView[open]{animation:enlargePhoto .24s cubic-bezier(.18,.8,.28,1)}
+ #list :is(.hallCard,.card),#layers button,#views button{transition:transform .18s ease-out,box-shadow .18s ease-out}
+ .hallCard img,#photoOpen img{transition:transform .28s cubic-bezier(.2,.7,.3,1)}
+ .pin,.hallPin{transform-origin:0 0;transition:scale .16s ease-out}
+ #list :is(.hallCard,.card):focus-visible img{transform:scale(1.08)}
+ @media(hover:hover) and (pointer:fine){
+  #list :is(.hallCard,.card):hover{transform:scale(1.018);box-shadow:0 5px 16px #174e421c}
+  .hallCard:hover img,#photoOpen:hover img{transform:scale(1.08)}
+  #layers button:hover,#views button:hover{transform:scale(1.045)}
+  .leaflet-marker-icon:is(:hover,:focus-visible) :is(.pin,.hallPin){scale:1.13}
+  .tilt .hallIcon:is(:hover,:focus-visible) .hallPin{scale:1.13 1.695}
+ }
+ #list :is(.hallCard,.card):active,#layers button:active,#views button:active{transform:scale(.975);transition-duration:.08s}
+ .hallCard:active img{transform:scale(1.08);transition-duration:.1s}
+}

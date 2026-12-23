@@ -2,7 +2,7 @@
 *{box-sizing:border-box}body{margin:0;color:#173934;background:#f9f9f5;font:14px system-ui,"PingFang SC",sans-serif}header,nav,.row{display:flex;align-items:center;gap:12px}header,nav{padding:0 24px;background:white;border-bottom:1px solid #dce2dc;height:72px}header b{font: bold 26px Georgia;letter-spacing:-1px}header i{background:#174e42;color:#fff;border-radius:12px;padding:8px 12px;font: bold 21px Georgia}nav{height:61px;flex-wrap:wrap}button,select,a{font:inherit;cursor:pointer;color:inherit}button,select{padding:9px 13px;background:white;border:1px solid #d7ddd8;border-radius:9px}button:hover,select:hover,.on{background:#e0efe7;border-color:#307661}a{color:#126753}small,.muted{font-size:12px;color:#637672}.end{margin-left:auto}main{display:grid;grid-template-columns:385px 1fr;height:calc(100dvh - 133px)}aside{overflow:auto;padding:20px}#map{height:100%;background:#e5ebe5}.card{width:100%;text-align:left;padding:16px;margin-top:12px;border-radius:14px}.card strong{font: bold 18px Georgia}.badge{border-radius:50%;display:grid;place-items:center;font-weight:bold;width:39px;height:39px;background:#dfefe5;color:#13573e}.price{font-size:20px;font-weight:650}p{line-height:1.65;margin:9px 0}.tag{color:#865127;background:#f9eedc;padding:4px 7px;border-radius:5px;font-size:12px}.pin{white-space:nowrap;width:max-content;transform:translate(-50%,-50%);background:#154f45;color:white;font:600 13px system-ui;border:2px solid white;box-shadow:0 2px 7px #1234;border-radius:20px;padding:6px 11px;cursor:pointer}.active{background:#c25329}.school{background:#26375b}.leaflet-tile{filter:saturate(.52)}dialog{border:none;border-radius:18px;width:min(500px,94vw);padding:25px;color:inherit}dialog::backdrop{background:#10282466}h2{font: bold 25px Georgia;margin:10px 0}h3{margin-bottom:6px}input{accent-color:#185744}meter{width:110px}#sheet{position:absolute;z-index:999;bottom:24px;left:18px;width:min(340px,94%);background:white;padding:18px;border-radius:15px;box-shadow:0 6px 32px #2333}section{position:relative;min-width:0}.link{display:inline-block;background:#174e42;color:white;padding:10px 14px;border-radius:8px;text-decoration:none}.close{float:right;padding:4px 10px;font-size:17px}#sheet p{font-size:13px}.line{display:flex;justify-content:space-between;margin:7px 0;font-size:13px}.leaflet-control-attribution{font-size:10px!important}
 @media(max-width:800px){header,nav{padding:10px;height:auto;gap:6px}header b{font-size:19px}header i,.wide{display:none}button,select{font-size:12px;padding:8px}main{display:flex;flex-direction:column-reverse;height:auto}section{height:49dvh}aside{padding:12px}#sheet{max-height:95%;overflow:auto;bottom:12px;left:3%}nav small{width:100%}}
 #layers{overflow:auto;flex-wrap:nowrap;height:55px}#layers button{white-space:nowrap;border-radius:22px}#layers button.on{background:#174e42;color:white}#layers button:last-child{margin-left:auto}#filters[hidden]{display:none}main{height:calc(100dvh - 188px)}body:has(#filters[hidden]) main{height:calc(100dvh - 127px)}#sheet{max-height:92%;overflow:auto}.near,.forum{display:block;width:100%;text-align:left;padding:9px 0;border:none;border-radius:0;border-bottom:1px solid #e7ebe6;text-decoration:none;font-size:13px}.forum{padding:14px 0;font-size:16px}.forum:hover{background:#eff6ef}.pin{font-size:12px;padding:5px 8px}@media(max-width:800px){main,body:has(#filters[hidden]) main{height:auto}#layers button{padding:7px 10px}#layers{padding:6px;height:48px}#filters{flex-wrap:wrap}#sheet{max-height:94%}#map{scroll-margin:30px}}</style><link rel=stylesheet href="view.css?v=6">
-<link rel="stylesheet" href="halls.css">
+<link rel="stylesheet" href="halls.css?v=2">
 <header><i>B</i><b>Bloomsbury</b><span class=wide> /　UCL 租房地图</span><button class=end onclick="weights()">评分权重</button><button id="sourcesButton" onclick="sources()">数据来源 ↗</button></header>
 <nav id=layers></nav>
 <form id="hallFilters" hidden onsubmit="return false">
@@ -23,6 +23,11 @@
  <div id=compareBody></div>
 </dialog>
 <dialog id=box></dialog>
+<dialog id="photoView" aria-label="房型大图">
+ <form method="dialog">
+  <button aria-label="关闭大图"><img alt=""><span aria-hidden="true">×</span></button>
+ </form>
+</dialog>
 <script src="search.js?v=2"></script><script src=leaflet.js></script><script src="data.js?v=2"></script><script>
 const $=id=>document.getElementById(id),ioe=[51.52355,-.12815],op='https://www.openrent.co.uk/property-to-rent/london/studio-flat-',ot='https://www.onthemarket.com/details/',zo='https://www.zoopla.co.uk/to-rent/details/'
 const data=[
@@ -186,7 +191,7 @@ function community(){
  modal('<h2>社区与论坛</h2><p>这些链接打开外部讨论和当地组织。帖子仅供参考，不计入评分。</p>'+links.map(([t,u,d])=>'<a class=forum target=_blank rel=noopener href="'+u+'"><b>'+t+' ↗</b><br><small>'+d+'</small></a>').join(''))
 }
 </script>
-<script src="hall-data.js"></script><script src="halls.js"></script>
+<script src="hall-data.js"></script><script src="halls.js?v=3"></script>
 <script>
 $('layers').innerHTML=[['整租',-1],['研究生公寓',HALL_MODE],...cats.map((c,i)=>[c,i])].map(([c,i])=>'<button data-mode="'+i+'" onclick="switchTo('+i+')">'+c+'</button>').join('')+'<button onclick="community()">社区论坛 ↗</button>'
 initSearch();switchTo(location.hash==='#halls'?HALL_MODE:-1)

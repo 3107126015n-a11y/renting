@@ -41,6 +41,15 @@ def check(browser, base, width):
                 assert rent in page.inner_text("#box .hallFare")
                 assert "到 IOE" in page.inner_text("#box")
                 assert page.evaluate("box.scrollWidth <= box.clientWidth")
+                if count == 0:
+                    page.click("#photoOpen")
+                    page.wait_for_function("photoView.open && photoView.querySelector('img').naturalWidth > 560")
+                    assert "/large/" in page.get_attribute("#photoView img", "src")
+                    if width < 800:
+                        page.click("#photoView button")
+                    else:
+                        page.keyboard.press("Escape")
+                    assert page.evaluate("!photoView.open && box.open")
                 page.keyboard.press("Escape")
             count += 1
         page.click(".hallBack")

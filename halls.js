@@ -52,7 +52,7 @@ function renderHalls(){
  $('sub').textContent=selected?'':hallResults.reduce((n,item)=>n+item.rooms.length,0)+' 条房型报价 · 到 IOE 含步行及换乘'
  $('list').innerHTML=selected?hallDetail(selected):hallResults.map(({h,rooms,cheapest})=>`
   <button class="hallCard" onclick="openHall(${halls.indexOf(h)})">
-   <img src="hall-images/${thumbnail(h,rooms).img}.webp" loading="lazy" alt="">
+   <picture><img src="hall-images/${thumbnail(h,rooms).img}.webp" loading="lazy" alt=""></picture>
    <span><small>${h.operator} · ${rooms.length} 条报价</small>
    <strong>${h.name}</strong>
    <span class="hallFare">${money(cheapest.price)}<small> / 周起${cheapest.type==='twin'?' · 双人间':accessible(cheapest)?' · 无障碍':''}</small></span>
@@ -72,7 +72,7 @@ function hallDetail({h,rooms}){
   if(!group.length)return ''
   return `<h3>${direct?'公寓直订 · 起价':'UCL 渠道 · '+h.weeks+' 周'} <small>${group.length} 种</small></h3>`+
    group.map(r=>`<button class="hallCard roomCard" onclick="openRoom(${h.rooms.indexOf(r)})">
-    <img alt="" loading="lazy" src="hall-images/${r.img}.webp">
+    <picture><img alt="" loading="lazy" src="hall-images/${r.img}.webp"></picture>
     <span><strong>${r.name}${savedRooms.has(roomKey(h,r))?' ♥':''}</strong>
     <small>${roomTypes[r.type]}${accessible(r)?' · 无障碍需评估':''}</small>
     <span class="hallFare">${money(r.price)}<small> / 周${direct?'起':''}</small></span>
@@ -98,7 +98,10 @@ function openRoom(index){
  const beds=typeof r.beds==='number'?r.beds+' 个床位':'床位未分列'
  const prev=typeof r.prevPrice==='number'?`2025/26 · ${money(r.prevPrice)}/周 · ${r.prevBeds} 个床位`:''
  modal(`<small>${h.name} / ${r.direct?'公寓直订':'UCL 渠道'}</small><h2>${r.name}</h2>
-  <img class="roomPhoto" src="hall-images/${r.img}.webp" alt="${r.caption||r.name}">
+  <button id="photoOpen" aria-label="放大房型照片" aria-haspopup="dialog">
+   <img class="roomPhoto" src="hall-images/${r.img}.webp" alt="${r.caption||r.name}">
+   <span>⤢ 放大</span>
+  </button>
   <small>${r.caption||'房型参考图'} · ${external(r.source||(r.img==='luxe'?directPage:hallPage(h)),'图片来源')}</small>
   <p class="hallFare">${money(r.price)} / 周${r.direct?'起':` · ${h.weeks} 周 ${money(h.weeks*r.price)}`}</p>
   <p>${roomTypes[r.type]} · 到 IOE ${commute(h)} · ${external(travelLink(h),'路线')}</p>
@@ -108,6 +111,15 @@ function openRoom(index){
   ${isWharf(h)?'<p class="hallWarning">新生资格请先向 UCL 确认。</p>':''}
   <button id="roomSave">${saved?'♥ 取消收藏':'♡ 收藏房型'}</button>　${external(r.direct?directPage:hallPage(h),'查看官网')}`)
  $('box').scrollTop=0
+ $('photoOpen').onclick=()=>{
+  const photo=$('photoView').querySelector('img')
+  const thumb=$('photoOpen').querySelector('img')
+  photo.style.aspectRatio=thumb.naturalWidth+'/'+thumb.naturalHeight
+  photo.onerror=()=>{photo.onerror=null;photo.src=thumb.src}
+  photo.src='hall-images/large/'+r.img+'.webp'
+  photo.alt=h.name+' · '+(r.caption||r.name)
+  $('photoView').showModal()
+ }
  $('roomSave').onclick=()=>{
   const key=roomKey(h,r)
   if(saved)savedRooms.delete(key)
